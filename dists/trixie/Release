@@ -1,29 +1,29 @@
 Architectures: armhf arm64
 Codename: trixie
 Components: main
-Date: Fri, 04 Dec 2026 13:05:35 +0000
+Date: Fri, 04 Dec 2026 14:34:55 +0000
 Suite: trixie
 MD5Sum:
- f4c1814b05ffce36ba900828f069a26d              113 Release
+ 83fcd71f7016d6f753c05dd47d3afffa              113 Release
  f99cafd1de26bd9a4f50dafac45a96b3             6729 main/binary-arm64/Packages
- 1210a90d6b52662e86404d8add72c478             1997 main/binary-arm64/Packages.gz
+ 8a25186c4a99ae09b8a03f46aeea53e6             1997 main/binary-arm64/Packages.gz
  0059ab0ce66a3b39e3bd6033518a1ccd             6727 main/binary-armhf/Packages
- 3e43422d90067243a8f43a86792b690d             1987 main/binary-armhf/Packages.gz
+ bb655a1aad341fac321761d04fc3a28c             1987 main/binary-armhf/Packages.gz
 SHA1:
- ab60763447705f370fa01adca31229be08ba021d              113 Release
+ e53a2c4feb458fea493f1ac9b319706adb158a50              113 Release
  4e1231fe728cea936cda7078944bcdf911aba994             6729 main/binary-arm64/Packages
- 21426fecb4b3ba7ebfd365d4098d8902bbd86a6c             1997 main/binary-arm64/Packages.gz
+ 2bcf5bef9793ae9923adb43d767c6fbb4226382d             1997 main/binary-arm64/Packages.gz
  7924b3cff6f4f56772b52355ace0a753c31ae65a             6727 main/binary-armhf/Packages
- 5a93f2984a69c55291989fedbd558890f9aa5cfc             1987 main/binary-armhf/Packages.gz
+ afd1cc0a1921f74d6a0f72356b993c176a5bd4b3             1987 main/binary-armhf/Packages.gz
 SHA256:
- ed91512780716da588d444a23a22ff136a7af7ae8fc422569bba8b83a1f4ddff              113 Release
+ a863307c2a51aa86a630bb47db76db327358929b5c59760f66c41a3e4fc8cf65              113 Release
  ee2d4e9c7039b99ddaf562e0626373a68fb6508eb5d0798f7c45f1c1690bf2bd             6729 main/binary-arm64/Packages
- 9c247716e09beb190b20e4989143964c5ab7564d897e964c8930f2c5a9c25863             1997 main/binary-arm64/Packages.gz
+ 5c5943168bdd2697c03965a81e6760b448d95b87158d71c4a1b9241e6282f2e3             1997 main/binary-arm64/Packages.gz
  dc5d5fee30dec8bcf180d674e09e20334d7ceaeb7cc7ba4339d9824127befd66             6727 main/binary-armhf/Packages
- 0a3dab69c0fdcf43fc9a896c0543c2d1ee2f8fbe934fc7446cdefa586b3eeed9             1987 main/binary-armhf/Packages.gz
+ 70a7a0312b67bfa64a6c833d66c46718cee24f6377a220200b6e2f286feca544             1987 main/binary-armhf/Packages.gz
 SHA512:
- c5003c63ca0b2c724ab2fe900640ea7bd693d797700cf04318d0bdc2b3c92ee167be0269dd1978837af8eff78503cca3e61f9825caa8bd344e7aa4993e095c35              113 Release
+ 9ad6caca3f53620ab2075b3f46c62a92b48f0a8942b77b38b2f995210d3fa03aaeab3415dfa72118a44453fb77360106433535acd5c75bf2489a1f4babdad71e              113 Release
  607513f202e6fb384fa1c3ef361c4b981c97c8143de51a44508a404dab33e57e27d00f877b7f635679ee09c4ba1b5e03ce506b85da0e6451d8adf89b3199a0d4             6729 main/binary-arm64/Packages
- 881ca816350def8073de893d22e066640384731d243e141408f5683006cc609843e632e72f8a51306b6d2ac7c422c8c2c53aa21b24109da430375c325747cbc4             1997 main/binary-arm64/Packages.gz
+ 44a19b94a33f9a442a9c7bdf7ac4139b10e766be0bbdfbef5eea510a1464c15284da53799c7d1792dbdc22b7d8a9ae5b100308a7d58b005b0893b90d5b9c3a1f             1997 main/binary-arm64/Packages.gz
  fe0942cdf7da02e730abb5dd2d8befa97603c4a8118766ca7e6c4ca7ed9e185e5780484f5c50ee1b376bb0eb532b371b783aa3bda8d82478dd6bea4d0b6e54d7             6727 main/binary-armhf/Packages
- a21866250c971081420fe6b971674139283d9e2cb5c4c0188713c24b0c665c45ae2f266fd91f881e8a2816aacb032861d369a514c45b23a733b9acdf0760be29             1987 main/binary-armhf/Packages.gz
+ 5e53ec68648f8404674558bb56e1d836e76f561e4f989e61ab041443e5a2d7ce23ddbe718261895754fb5637026549cab15657942911e8936e0b8c73a353c722             1987 main/binary-armhf/Packages.gz
