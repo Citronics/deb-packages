@@ -1,25 +1,5 @@
 Package: linux-headers-6.12.120-citronics-lime-fp2-rc
 Architecture: armhf
-Version: 3.2.10
-Priority: optional
-Section: kernel
-Source: linux-upstream
-Maintainer: Citronics <info@citronics.eu>
-Installed-Size: 50111
-Filename: pool/experimental/linux-headers-6.12.120-citronics-lime-fp2-rc_3.2.10_armhf.deb
-Size: 8745724
-MD5sum: 36e64c2470dacf937e02fcea5ccee117
-SHA1: 90f832216940c62bb60839f2f60aa01ce0f2124a
-SHA256: fbd9d37dbd83814b1d999ea652f020762796bbf8d052958a0f37a3ab6e75a5ec
-SHA512: 7cd6da8d9db44fb8d0a4ad9b7d5ed43c54e6d43fe6acc07d19e914e17be90ec064799b1f803a21d897dd8864761abcfe177e93b27e6ee1453868e50e9c50f191
-Homepage: https://www.kernel.org/
-Description: Linux kernel headers for 6.12.120-citronics-lime-fp2-rc on armhf
- This package provides kernel header files for 6.12.120-citronics-lime-fp2-rc on armhf
- .
- This is useful for people who need to build external modules
-
-Package: linux-headers-6.12.120-citronics-lime-fp2-rc
-Architecture: armhf
 Version: 3.2.13
 Priority: optional
 Section: kernel
@@ -52,6 +32,26 @@ MD5sum: efe90f3f4161b8385e36026db748de21
 SHA1: 125dc49f9e86e17d5e2f715b9524d1d9c6c75958
 SHA256: 12adab468a03efb6d211dbda925f2db660c651dc685f11733fad096f80e38144
 SHA512: f93423b4d66a14ddfa450a5fa9e4659b38a9528c65a8d54021a9abe8ca97a914701828e71178bf3431662956ee81434c52e98995702768d89e48278d314d5877
+Homepage: https://www.kernel.org/
+Description: Linux kernel headers for 6.12.120-citronics-lime-fp2-rc on armhf
+ This package provides kernel header files for 6.12.120-citronics-lime-fp2-rc on armhf
+ .
+ This is useful for people who need to build external modules
+
+Package: linux-headers-6.12.120-citronics-lime-fp2-rc
+Architecture: armhf
+Version: 3.2.15
+Priority: optional
+Section: kernel
+Source: linux-upstream
+Maintainer: Citronics <info@citronics.eu>
+Installed-Size: 50114
+Filename: pool/experimental/linux-headers-6.12.120-citronics-lime-fp2-rc_3.2.15_armhf.deb
+Size: 8747090
+MD5sum: a1fd61d6e6486e078759eae304470584
+SHA1: a1cd24ab0f28054392806a8820ca14a8510b379b
+SHA256: 65b543f31abb5fd5ca9032265b8aaf8c79d22cb245e742bebc2da95114ecc840
+SHA512: 5e521b98af992c64f8146ecb4ea405315824e4714f2f9808e95a725e29efa045ab3d494627c5f58a0d83a4e654ca2a63350afb171ffdd7928fc758011983a8a0
 Homepage: https://www.kernel.org/
 Description: Linux kernel headers for 6.12.120-citronics-lime-fp2-rc on armhf
  This package provides kernel header files for 6.12.120-citronics-lime-fp2-rc on armhf
@@ -120,25 +120,6 @@ Description: Linux kernel headers for 6.18.64-citronics-lime-fp2-rc-g647c828bf4b
 
 Package: linux-image-6.12.120-citronics-lime-fp2-rc
 Architecture: armhf
-Version: 3.2.10
-Priority: optional
-Section: kernel
-Source: linux-upstream
-Maintainer: Citronics <info@citronics.eu>
-Installed-Size: 46764
-Filename: pool/experimental/linux-image-6.12.120-citronics-lime-fp2-rc_3.2.10_armhf.deb
-Size: 17833774
-MD5sum: e277889d97dbb6f6e301e238f131d30c
-SHA1: 05cd536037fee80450714567bb1763a9fdf54147
-SHA256: e9dbedc9bda37c10c87254cef432f55d8a49d85e906c7a8ed0ffaa71e033fefc
-SHA512: 797974b4c2a41e69acf6be23a81bb50ed2fcab92d553d7017f6348dfe7ac6d7e744481cc902461314e5cc56d1ee09e27d80b77a6eb1829766aa8e68edf7a64f7
-Homepage: https://www.kernel.org/
-Description: Linux kernel, version 6.12.120-citronics-lime-fp2-rc
- This package contains the Linux kernel, modules and corresponding other
- files, version: 6.12.120-citronics-lime-fp2-rc.
-
-Package: linux-image-6.12.120-citronics-lime-fp2-rc
-Architecture: armhf
 Version: 3.2.13
 Priority: optional
 Section: kernel
@@ -170,6 +151,25 @@ MD5sum: 490bc2948a40babc33618842d37a34dc
 SHA1: f16cb3e9b58ca2b35fea8e453b8cc1895e18e6f3
 SHA256: b0f1eaae7467897c7d3f55ba6171696a73c033023a757189b542a6249bc66171
 SHA512: 6fbbf9e29138b492120e4e27d535b239472efb49e1ad85c2177971a6e8ce0d9f939412eae135becc45821e14293896bf9f134dbcdf8158cb1fc7b5f92c19018d
+Homepage: https://www.kernel.org/
+Description: Linux kernel, version 6.12.120-citronics-lime-fp2-rc
+ This package contains the Linux kernel, modules and corresponding other
+ files, version: 6.12.120-citronics-lime-fp2-rc.
+
+Package: linux-image-6.12.120-citronics-lime-fp2-rc
+Architecture: armhf
+Version: 3.2.15
+Priority: optional
+Section: kernel
+Source: linux-upstream
+Maintainer: Citronics <info@citronics.eu>
+Installed-Size: 46883
+Filename: pool/experimental/linux-image-6.12.120-citronics-lime-fp2-rc_3.2.15_armhf.deb
+Size: 17850646
+MD5sum: 192c3a29d978f7101eeec36a6b513510
+SHA1: 9078d58313d4b603a8b460ec75c44a6ca4711b7b
+SHA256: 1997f2c4707b856110a9156d4e2d3154c40c3151feaf3116c5dbf59df80f954b
+SHA512: 73ae4d83e60070a10457262e63ace0401b07ffe97abda6414297c276c4b3c4b3b7d0a19335e93699cc2e9aa412f8223025b71062e9a9e32a2fb613f6d2d5d68f
 Homepage: https://www.kernel.org/
 Description: Linux kernel, version 6.12.120-citronics-lime-fp2-rc
  This package contains the Linux kernel, modules and corresponding other
