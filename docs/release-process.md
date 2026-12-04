@@ -10,13 +10,13 @@ Lime images.
 ```mermaid
 flowchart LR
   subgraph fork["mlainez/linux-msm8x74 (FP2 kernel)"]
-    SS["stable-sync<br/>daily 04:17 UTC"] --> RC["6.12/rc, 6.18/rc"]
-    PROMO["manual promotion"] --> REL["6.12/release"]
+    SS["stable-sync<br/>daily 04:17 UTC"] --> STG["6.12/staging, 6.18/staging"]
+    STG -- "manual promotion" --> RC["6.12/rc, 6.18/rc"]
+    RC -- "manual promotion (6.12)" --> REL["6.12/release"]
     RC --> NK["notify-kernel-build"]
     REL --> NK
   end
   NK -- "kernel-rc-updated<br/>KERNEL_DISPATCH_TOKEN" --> CK["Citronics/citronics-kernel<br/>build-release"]
-  SS -- "kernel-rc-updated<br/>KERNEL_DISPATCH_TOKEN" --> CK
   CK -- "update-repo<br/>APT_DISPATCH_TOKEN" --> DP["Citronics/deb-packages<br/>update-repo"]
   OTHER["initramfs, citronics-firmware,<br/>limeboard-extras, limeboard-firmware,<br/>modemmanager-deb"] -- "update-repo<br/>APT_DISPATCH_TOKEN" --> DP
   DP -- "deps-updated, only when main changed<br/>IMAGES_DISPATCH_TOKEN" --> IMG["Citronics/debos-citronics<br/>build-images"]
@@ -38,13 +38,12 @@ Every hop runs on its own. Each one can also be started by hand (see
 | [Citronics/debos-citronics](https://github.com/Citronics/debos-citronics) | the six images (`debian`, `ubuntu`, `raspap` × `fp2`, `fp3`) | `main` of the APT repository changed; RaspAP upgrade (raspap-sync, daily 04:41 UTC); `v*` tag; by hand |
 | [Citronics/initramfs](https://github.com/Citronics/initramfs) | `citronics-initramfs` | push to `main` touching `initramfs/`, `build.sh`, `release.sh` |
 | [Citronics/citronics-firmware](https://github.com/Citronics/citronics-firmware) | `linux-firmware-lime-fp2`, `linux-firmware-lime-fp3` | push to `master` touching the firmware or build scripts |
-| [Citronics/limeboard-extras](https://github.com/Citronics/limeboard-extras) | `limeboard-io`, `limeboard-ha`, the GPIO Python libraries | push to `main`; new upstream releases (upstream-sync, daily) |
-| [Citronics/limeboard-firmware](https://github.com/Citronics/limeboard-firmware) | `limeboard-io-firmware` | push to `main` |
 | [Citronics/modemmanager-deb](https://github.com/Citronics/modemmanager-deb) | the patched ModemManager, in the `trixie` and `resolute` suites | push to `main`; new Debian/Ubuntu ModemManager versions (daily check) |
 | [Citronics/unudhcpd-deb](https://github.com/Citronics/unudhcpd-deb) | `unudhcpd` | by hand (`build.sh`, `release.sh`) |
 | [Citronics/limeboard-extras](https://github.com/Citronics/limeboard-extras) | `limeboard-io`, `limeboard-ha`, Python GPIO libraries | push to `main` touching the packages; upstream-sync (daily 04:17 UTC) for the PyPI libraries |
 | [Citronics/limeboard-firmware](https://github.com/Citronics/limeboard-firmware) | `limeboard-io-firmware` | push to `main` touching the firmware sources |
 | [Citronics/u-boot](https://github.com/Citronics/u-boot) | U-Boot for FP2 and FP3 as GitHub releases `citronics-*` | push to `main`; flashed by hand, not part of the APT repository or the images |
+| [Citronics/buildroot-fp2](https://github.com/Citronics/buildroot-fp2) | the Buildroot FP2 images (Lime and phone) and their U-Boot, release `nightly` and `v*` | push to `main`; `v*` tag. Not part of the dispatch chain: it pins the kernel, initramfs, U-Boot and deb-packages commits it builds |
 
 ## Kernel
 
@@ -61,25 +60,24 @@ Only two series exist for the FP2: **6.12**, the production series, and
 
 | Branch | Moves when | Built as |
 |---|---|---|
-| `6.12/rc` | stable-sync merges a stable update; staging is promoted to rc | rc kernel, APT `experimental` |
+| `6.12/rc` | staging is promoted to rc by hand, after the on-device soak | rc kernel, APT `experimental` |
 | `6.12/release` | **only** by manual promotion of a validated rc | release kernel, APT `main` |
-| `6.18/rc` | stable-sync; staging promoted to rc | rc kernel, APT `experimental` |
+| `6.18/rc` | staging is promoted to rc by hand | rc kernel, APT `experimental` |
 | `*/baseline`, `*/staging` | stable-sync, topic merges | not built |
 
 ### stable-sync
 
 `.github/workflows/stable-sync.yml` on the fork's default branch
 (`6.18/staging`) runs daily at 04:17 UTC. It merges `linux-6.12.y` into
-`6.12/{baseline,staging,rc}` and `linux-6.18.y` into
-`6.18/{baseline,staging,rc}`, one branch at a time:
+`6.12/{baseline,staging}` and `linux-6.18.y` into `6.18/{baseline,staging}`,
+one branch at a time:
 
-- a clean merge is pushed; after a merge into an `rc` branch it asks
-  citronics-kernel to build, so **every stable update becomes an experimental
-  rc kernel** without anyone doing anything;
+- a clean merge is pushed, and nothing is built: an rc kernel is built when
+  staging is promoted to rc (a push that notify-kernel-build reports);
 - a conflict fails that branch's job with the conflicting files in the error,
   leaves the branch untouched, and the other branches still sync. Resolve it
   by merging stable into the branch by hand, push, done;
-- it **never touches a release branch**.
+- it **never touches an rc or release branch**.
 
 ### Channels
 
@@ -89,17 +87,19 @@ Only two series exist for the FP2: **6.12**, the production series, and
 fp2  msm8x74-6.12     .../linux-msm8x74   6.12/release   arm   main   meta
 fp2  msm8x74-6.12-rc  .../linux-msm8x74   6.12/rc        arm   rc
 fp2  msm8x74-6.18-rc  .../linux-msm8x74   6.18/rc        arm   rc
+fp3  msm8953-6.18     .../linux-msm8953   6.18/staging   arm64 main   meta
 ```
 
 | | rc | release |
 |---|---|---|
-| Kernel release | `6.12.118-citronics-lime-fp2-rc` | `6.12.117-citronics-lime-fp2` |
+| Kernel release | `6.12.<x>-citronics-lime-fp2-rc` | `6.12.<x>-citronics-lime-fp2` |
 | APT component | `experimental` | `main` |
 | Meta-package `linux-image-citronics-lime-fp2` | no | yes: devices follow it |
 | GitHub release | prerelease (when it contains no release kernel) | release |
 
 The rc and release kernels of the same version have different package names,
-so both can be installed side by side.
+so both can be installed, but the one installed last is the kernel that boots
+(see [Devices](#devices)).
 
 Each citronics-kernel build rebuilds whichever kernels moved since the last
 build (source commit or config, recorded in `build-state.tsv`), tags the
@@ -111,9 +111,10 @@ Builds number themselves after the latest human tag (`v3.2` → `v3.2.1`,
 `v3.2.2`, …). Cut a new human tag (`git tag -a v3.3 -m ...` on a commit other
 than master's head) to start a new series.
 
-FP3: no kernel is built by CI yet. Its kernel in the APT repository was
-published by hand; the FP3 lines in `kernels.conf` are commented out until
-its pipeline exists.
+FP3: citronics-kernel builds `msm8953-6.18` from `6.18/staging` of
+mlainez/linux-msm8953 (APT `main`, with the `linux-image-citronics-lime-fp3`
+meta-package). That fork does not dispatch builds: run build-release by hand
+after moving the branch.
 
 ### Promoting an rc to release (manual)
 
@@ -255,7 +256,7 @@ Images configure `/etc/apt/sources.list.d/citronics.sources`:
 ```
 Types: deb
 URIs: https://citronics.github.io/deb-packages
-Suites: stable
+Suites: stable <codename>
 Components: main
 Trusted: yes
 ```
@@ -283,7 +284,7 @@ validating its initramfs.
 sudo sed -i 's/^Components: main$/Components: main experimental/' /etc/apt/sources.list.d/citronics.sources
 sudo apt update
 apt list 'linux-image-*-rc' 2>/dev/null
-sudo apt install linux-image-6.12.118-citronics-lime-fp2-rc
+sudo apt install linux-image-<6.12.x>-citronics-lime-fp2-rc    # one from the list above
 sudo reboot
 ```
 
@@ -294,7 +295,7 @@ partition, then reboot. Optionally remove the rc kernel and the
 ```sh
 sudo apt install --reinstall "linux-image-$(dpkg-query -W -f='${Depends}' linux-image-citronics-lime-fp2 | sed -E 's/^linux-image-([^ ]+).*/\1/')"
 sudo reboot
-sudo apt remove linux-image-6.12.118-citronics-lime-fp2-rc
+sudo apt remove linux-image-<6.12.x>-citronics-lime-fp2-rc
 ```
 
 ## Manual triggers
@@ -313,6 +314,6 @@ secrets.
 ## Known limitations
 
 - The APT repository is unsigned (`Trusted: yes`).
-- The FP3 kernel is not built by CI.
+- The FP3 kernel fork does not trigger kernel builds.
 - Only the `nightly` image release exists; no `v*` image release has been cut.
 - The dispatch token is a personal access token and expires.

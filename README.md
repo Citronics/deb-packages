@@ -10,16 +10,24 @@ stable kernel update to the devices: [docs/release-process.md](docs/release-proc
 **Recommended** (GitHub Pages):
 
 ```
-echo "deb [trusted=yes] https://citronics.github.io/deb-packages/ stable main" | sudo tee /etc/apt/sources.list.d/citronics.list
+. /etc/os-release
+sudo tee /etc/apt/sources.list.d/citronics.sources <<EOF
+Types: deb
+URIs: https://citronics.github.io/deb-packages
+Suites: stable $VERSION_CODENAME
+Components: main
+Trusted: yes
+EOF
 sudo apt update
 ```
 
-**Legacy** (raw.githubusercontent.com — deprecated, will be retired):
+The `stable` suite holds the Citronics packages; the codename suite (`trixie`,
+`resolute`) the patched ModemManager. The repository is not signed
+(`Trusted: yes`). rc kernels are in the `experimental` component: see
+[Trying an rc kernel](docs/release-process.md#trying-an-rc-kernel-on-a-device).
 
-```
-echo "deb [trusted=yes] https://raw.githubusercontent.com/Citronics/deb-packages/main stable main" | sudo tee /etc/apt/sources.list.d/citronics.list
-sudo apt update
-```
+The old `raw.githubusercontent.com/Citronics/deb-packages/main` URL is retired
+and serves obsolete packages: use the URL above.
 
 ## Available packages
 
@@ -30,12 +38,15 @@ sudo apt update
 | `citronics-lime-fp3` | arm64 | ✅ current | FP3 meta-package (carrier-lime, board-fp3) | this repo |
 | `linux-image-citronics-lime-fp2` | armhf | ✅ current | FP2 kernel meta-package: depends on the current FP2 kernel (6.12) | [citronics-kernel](https://github.com/Citronics/citronics-kernel) |
 | `linux-image-*-citronics-lime-fp2` | armhf | ✅ current | FP2 kernel image (6.12) | [citronics-kernel](https://github.com/Citronics/citronics-kernel) |
+| `linux-headers-*-citronics-lime-fp2` | armhf | ✅ current | FP2 kernel headers | [citronics-kernel](https://github.com/Citronics/citronics-kernel) |
+| `linux-image-citronics-lime-fp3` | arm64 | ✅ current | FP3 kernel meta-package: depends on the current FP3 kernel | [citronics-kernel](https://github.com/Citronics/citronics-kernel) |
 | `linux-image-*-citronics-lime-fp3` | arm64 | ✅ current | FP3 kernel image | [citronics-kernel](https://github.com/Citronics/citronics-kernel) |
 | `linux-headers-*-citronics-lime-fp3` | arm64 | ✅ current | FP3 kernel headers | [citronics-kernel](https://github.com/Citronics/citronics-kernel) |
 | `linux-firmware-lime-fp2` | all | ✅ current | FP2 firmware | [citronics-firmware](https://github.com/Citronics/citronics-firmware) |
 | `linux-firmware-lime-fp3` | all | ✅ current | FP3 firmware | [citronics-firmware](https://github.com/Citronics/citronics-firmware) |
 | `linux-firmware-lime` | all | ⚠️ legacy | Kept so existing FP2 installs that depend on this name don't break. Superseded by `linux-firmware-lime-fp2`. Do not use for new installs. | [linux-firmware-lime](https://github.com/Citronics/linux-firmware-lime) |
 | `citronics-initramfs` | all | ✅ current | Custom initramfs | [initramfs](https://github.com/Citronics/initramfs) |
+| `citronics-net-id` | all | ✅ current | The USB network link's address (a /30 in 10.250.0.0/16) and MAC from the eMMC serial | this repo |
 | `unudhcpd` | armhf, arm64 | ✅ current | USB DHCP helper | [unudhcpd-deb](https://github.com/Citronics/unudhcpd-deb) |
 | `limeboard-io` | all | ✅ current | Limeboard header tools: limeboard-config, raspi-config, gpiozero/RPi.GPIO/Blinka compatibility, udev rules | [limeboard-extras](https://github.com/Citronics/limeboard-extras) |
 | `limeboard-ha` | all | ✅ current | Limeboard Home Assistant agent (MQTT discovery) | [limeboard-extras](https://github.com/Citronics/limeboard-extras) |
@@ -43,7 +54,7 @@ sudo apt update
 | `limeboard-io-firmware` | all | ✅ current | Limeboard I/O firmware for the Limeboard's STM32 | [limeboard-firmware](https://github.com/Citronics/limeboard-firmware) |
 | `modemmanager`, `libmm-glib0` (suites `trixie`, `resolute`) | armhf, arm64 | ✅ current | The distribution's ModemManager with the fixes the FP2/FP3 need for 4G | [modemmanager-deb](https://github.com/Citronics/modemmanager-deb) |
 
-Meta-packages follow the naming pattern `citronics-{carrier}-{board}` (e.g., `citronics-lime-fp2`, `citronics-lime-fp3`). To add a new carrier or board combination, create a new meta-package under `meta-packages/citronics-{carrier}-{board}/` in this repository. The `build-meta.sh` script automatically discovers all meta-packages via a dynamic loop — no script changes needed when adding carriers.
+Meta-packages follow the naming pattern `citronics-{carrier}-{board}` (e.g., `citronics-lime-fp2`, `citronics-lime-fp3`). To add a new carrier or board combination, create a new meta-package under `meta-packages/citronics-{carrier}-{board}/` in this repository. `update-repo.yml` builds every directory under `meta-packages/`, and never rebuilds a version already published: bump `Version:` in its `DEBIAN/control` to change a meta-package. `build-meta.sh` builds them locally.
 
 To install for your device:
 
@@ -60,25 +71,18 @@ sudo apt install citronics-lime
 
 ## How the repository works
 
-Each source repo has a `release.sh` script that builds `.deb` packages and publishes them as GitHub Releases using the `gh` CLI. Versions are derived from git tags.
+Source repositories publish their `.deb` packages as GitHub releases, most of them from CI, which then asks this repository to update (`update-repo`); it also runs daily at 05:17 UTC. Versions are derived from git tags.
 
 This repository has a GitHub Actions workflow (`update-repo.yml`) that downloads all `.deb` assets from the source repos ([citronics-kernel](https://github.com/Citronics/citronics-kernel), [citronics-firmware](https://github.com/Citronics/citronics-firmware), [linux-firmware-lime](https://github.com/Citronics/linux-firmware-lime), [initramfs](https://github.com/Citronics/initramfs), [unudhcpd-deb](https://github.com/Citronics/unudhcpd-deb) and [modemmanager-deb](https://github.com/Citronics/modemmanager-deb), among others), generates APT metadata with `apt-ftparchive`, and publishes the result to GitHub Pages via the `gh-pages` branch.
 
 ### Updating the repository after a new release
 
-1. In the source repo, tag and release:
-   ```
-   git tag v<version>
-   git push origin v<version>
-   ./release.sh
-   ```
-
-2. Then trigger the APT repo update:
-   ```
-   gh workflow run update-repo.yml --repo Citronics/deb-packages
-   ```
-
-   Or trigger it manually from the [Actions tab](https://github.com/Citronics/deb-packages/actions/workflows/update-repo.yml).
+Releases from CI update the repository by themselves. Only unudhcpd-deb is
+released by hand (`release.sh`); after it, run
+`gh workflow run update-repo.yml --repo Citronics/deb-packages` (or the
+[Actions tab](https://github.com/Citronics/deb-packages/actions/workflows/update-repo.yml)),
+or wait for the daily run. The whole process:
+[docs/release-process.md](docs/release-process.md).
 
 ## License
 
