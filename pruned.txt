@@ -42,3 +42,5 @@ linux-headers-6.12.118-citronics-lime-fp2-rc_3.2.5_armhf.deb
 linux-image-6.12.118-citronics-lime-fp2-rc_3.2.5_armhf.deb
 linux-headers-6.12.118-citronics-lime-fp2-rc_3.2.8_armhf.deb
 linux-image-6.12.118-citronics-lime-fp2-rc_3.2.8_armhf.deb
+linux-headers-6.12.118-citronics-lime-fp2-rc_3.2.9_armhf.deb
+linux-image-6.12.118-citronics-lime-fp2-rc_3.2.9_armhf.deb
