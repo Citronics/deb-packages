@@ -272,19 +272,20 @@ device on an older meta-package needs one `sudo apt update && sudo apt
 full-upgrade` by hand to get the file; without it, unattended-upgrades skips
 every Citronics package.
 
-The kernel that boots is the one on the boot partition (`/boot/zImage` on the
-FP2, `/boot/Image.gz` on the FP3, with `/boot/initramfs.gz`). The kernel hook
-of `citronics-initramfs` (`/etc/kernel/postinst.d/zz-citronics-boot`) puts
-there the kernel package that was installed or configured last, after
-validating its initramfs.
+The kernel that boots is the boot set `extlinux.conf` names in `/boot`
+(`/boot/<kernel version>_<n>/`, with its initramfs and device trees). The
+kernel hook of `citronics-initramfs` makes a new set for the kernel package
+that was installed or configured last, after validating its initramfs, and
+keeps the one that booted before as the `previous` label
+([Kernel updates](https://github.com/Citronics/initramfs#kernel-updates)).
 
 ### Trying an rc kernel on a device
 
 ```sh
 sudo sed -i 's/^Components: main$/Components: main experimental/' /etc/apt/sources.list.d/citronics.sources
 sudo apt update
-apt list 'linux-image-*-rc' 2>/dev/null
-sudo apt install linux-image-<6.12.x>-citronics-lime-fp2-rc    # one from the list above
+apt list 'linux-image-*-citronics-lime-fp2-rc*' 2>/dev/null
+sudo apt install linux-image-<6.12.x>-citronics-lime-fp2-rc-<version>    # one from the list above
 sudo reboot
 ```
 
@@ -295,7 +296,7 @@ partition, then reboot. Optionally remove the rc kernel and the
 ```sh
 sudo apt install --reinstall "linux-image-$(dpkg-query -W -f='${Depends}' linux-image-citronics-lime-fp2 | sed -E 's/^linux-image-([^ ]+).*/\1/')"
 sudo reboot
-sudo apt remove linux-image-<6.12.x>-citronics-lime-fp2-rc
+sudo apt remove linux-image-<6.12.x>-citronics-lime-fp2-rc-<version>
 ```
 
 ## Manual triggers
