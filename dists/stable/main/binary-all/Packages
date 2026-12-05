@@ -112,6 +112,22 @@ Description: Custom initramfs-tools hooks and scripts for citronics boards
 
 Package: citronics-initramfs
 Architecture: all
+Version: 1.1.2.13
+Priority: optional
+Section: base
+Maintainer: Citronics <info@citronics.eu>
+Depends: initramfs-tools, busybox-static, kpartx, unudhcpd, parted, libubootenv-tool
+Filename: pool/main/citronics-initramfs-1.1.2.13.deb
+Size: 24912
+MD5sum: a8a7bbf2fe8519d6505af26b0660b92b
+SHA1: bd5cfb8a0caf83352b457b1cc835ae6537faa0d4
+SHA256: 5efd1f9c0506d260c756ad6e343803f946d40de510e463acc0de36e4d72dce9f
+SHA512: 113bf66afc34e012b44fb8e53eeb36cf410ca24ce9360046b15792094df0727af1dd521b4e847489ebfa02083deeecbad058ea5025506302bff309585602eb25
+Description: Custom initramfs-tools hooks and scripts for citronics boards
+ This package installs custom hooks, modules, and scripts into initramfs-tools.
+
+Package: citronics-initramfs
+Architecture: all
 Version: 1.1.2.2
 Priority: optional
 Section: base
@@ -469,6 +485,25 @@ Description: Limeboard as a Home Assistant device over MQTT
 
 Package: limeboard-ha
 Architecture: all
+Version: 1.0.8
+Priority: optional
+Section: misc
+Maintainer: Citronics <info@citronics.eu>
+Depends: python3, python3-paho-mqtt, python3-psutil, limeboard-io (>= 1.0.8)
+Filename: pool/main/limeboard-ha_1.0.8_all.deb
+Size: 12140
+MD5sum: 0eb55a17ab50205ad67a158f237399b2
+SHA1: ef7f7d59e0f090c62a305f940051fb2e55398004
+SHA256: 8cb3e349586312095854c265a731e337e206e17bd25620fae5a4cf8f39eb68bc
+SHA512: 010420b2d508737e20db344ad4fd7d92dfa7d85953ca5950a060c38bdd3537dd05cac0aef83b05b15f6740e6b75ad220ccd031005c678923e04e86e339c57061
+Homepage: https://github.com/Citronics/limeboard-extras
+Description: Limeboard as a Home Assistant device over MQTT
+ limeboard-ha publishes the Limeboard (its RGB LED and button) and the
+ phone's state and sensors to Home Assistant through MQTT discovery. It
+ idles until a broker is set in /etc/limeboard-ha.conf.
+
+Package: limeboard-ha
+Architecture: all
 Version: 1.0
 Priority: optional
 Section: misc
@@ -662,6 +697,30 @@ MD5sum: 37a4e62762f20e4ffb82d04d9bbc58b4
 SHA1: c884f0b6d091262795cfc00a7799aec897a9fe0c
 SHA256: bcd55757e61c7ceb450eb18b728cca0c36538d7e42bc054e03d74ad68abdea39
 SHA512: 7bacda72f4404f8c722de29b8c4ebc1a1077d5b2a51ea869dc55478ef3d1a1342cac863735c3e784208095a987e1447265adade92daa3190356f4b3929745daf
+Homepage: https://github.com/Citronics/limeboard-extras
+Description: Limeboard header as Raspberry Pi style Linux devices
+ Tools for the Limeboard's STM32 running the Limeboard I/O firmware, whose
+ header the kernel's citronics-dln2 driver turns into a GPIO chip, I2C and
+ SPI buses, an ADC and /dev/serial0: limeboard-config (and a raspi-config
+ for HAT installers) to turn the buses on as on a Raspberry Pi and update
+ the firmware, gpiozero's "limeboard" pin factory, RPi.GPIO and Blinka
+ compatibility, and udev rules giving the gpio, spi and i2c groups the
+ header.
+
+Package: limeboard-io
+Architecture: all
+Version: 1.0.8
+Priority: optional
+Section: misc
+Maintainer: Citronics <info@citronics.eu>
+Depends: python3, udev, dfu-util, gpiod, i2c-tools, python3-libgpiod, python3-smbus2, python3-spidev, python3-gpiozero (>= 2.0.1), python3-lgpio (>= 0.2.2.0), limeboard-io-firmware
+Recommends: python3-rpi-lgpio, can-utils, iproute2
+Filename: pool/main/limeboard-io_1.0.8_all.deb
+Size: 27152
+MD5sum: 1a011326055946260821467ad3d7b0c0
+SHA1: 6049aa722399d2c6cf646a4d0169fab0b31a5485
+SHA256: 90cd96215a5282e3b41786d25bc44fa604f6681be991863606d43104c572d0f7
+SHA512: 60ff9e62c38e76a0f258049f9612b7b40714f663208a5e1c511734358f909aeda43173b5e5cd335bf5f716c6a703df46e388ffb233e8bd5d012fb9875f0b1d56
 Homepage: https://github.com/Citronics/limeboard-extras
 Description: Limeboard header as Raspberry Pi style Linux devices
  Tools for the Limeboard's STM32 running the Limeboard I/O firmware, whose
