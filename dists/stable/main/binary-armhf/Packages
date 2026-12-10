@@ -144,6 +144,22 @@ Description: Custom initramfs-tools hooks and scripts for citronics boards
 
 Package: citronics-initramfs
 Architecture: all
+Version: 1.1.2.14
+Priority: optional
+Section: base
+Maintainer: Citronics <info@citronics.eu>
+Depends: initramfs-tools, busybox-static, kpartx, unudhcpd, parted, libubootenv-tool
+Filename: pool/main/citronics-initramfs-1.1.2.14.deb
+Size: 24546
+MD5sum: 9546b0885afdc72f17eab3b35e8d00bf
+SHA1: 2be6b920ecf640a7b82f373046025777b3322534
+SHA256: 584c2673a9cd10fa05e25f52bada503129c94728a0b9a2e888397cc6e544e280
+SHA512: 80e71a24a58af95ec1530c8a6b35a926d2733d164ee698d0da02699083660d3862841fe43d96360e239e1b4b948be56de435489136ae1625dbf79fded993fbe4
+Description: Custom initramfs-tools hooks and scripts for citronics boards
+ This package installs custom hooks, modules, and scripts into initramfs-tools.
+
+Package: citronics-initramfs
+Architecture: all
 Version: 1.1.2.2
 Priority: optional
 Section: base
@@ -404,6 +420,24 @@ MD5sum: ea84a843b36010bbb1ef9e17a95026c6
 SHA1: bf6222863ad2ce55d14481edaa0a0e5af808cc67
 SHA256: 75af1667d8a674efa08920af360f8fa777c984a858e33aa406e1d1f62ac95ad5
 SHA512: bef969370f3c7022755c31acc7a22b6bc50f7128dade944939820990dab7ecf1f2c18efcd15f27068674333d0d954492e2e0eff6ac93f95f7784b2d6f0026421
+Description: Citronics Lime meta-package for Fairphone 2
+ Installs the complete Citronics Lime software stack for Fairphone 2:
+ firmware, initramfs, DHCP helper, and the Limeboard header tools and
+ Home Assistant agent.
+
+Package: citronics-lime-fp2
+Architecture: armhf
+Version: 2.15
+Priority: optional
+Section: metapackages
+Maintainer: Citronics <info@citronics.eu>
+Depends: linux-image-citronics-lime-fp2, linux-firmware-lime-fp2, citronics-initramfs, unudhcpd, limeboard-io, limeboard-ha, unattended-upgrades, citronics-net-id (>= 1.3)
+Filename: pool/main/citronics-lime-fp2_2.15_armhf.deb
+Size: 11102
+MD5sum: a459b68a4a46314ed974f6d5c708079a
+SHA1: 8c0c8bd4a25154944e0bf5fcafbb8208b4c59a12
+SHA256: 0abe474e2c8b5c75d565449c0bebb087b06cd71f5e09655a64acb33273415f1c
+SHA512: 37870c9c06a70edcd92bf983d2474152fd67f8183b7ee8aa06292304df27819a0cf4a43caec35441bbea8748f4de7cb778131bd3b813014f06443766349305f7
 Description: Citronics Lime meta-package for Fairphone 2
  Installs the complete Citronics Lime software stack for Fairphone 2:
  firmware, initramfs, DHCP helper, and the Limeboard header tools and

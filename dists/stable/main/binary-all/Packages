@@ -128,6 +128,22 @@ Description: Custom initramfs-tools hooks and scripts for citronics boards
 
 Package: citronics-initramfs
 Architecture: all
+Version: 1.1.2.14
+Priority: optional
+Section: base
+Maintainer: Citronics <info@citronics.eu>
+Depends: initramfs-tools, busybox-static, kpartx, unudhcpd, parted, libubootenv-tool
+Filename: pool/main/citronics-initramfs-1.1.2.14.deb
+Size: 24546
+MD5sum: 9546b0885afdc72f17eab3b35e8d00bf
+SHA1: 2be6b920ecf640a7b82f373046025777b3322534
+SHA256: 584c2673a9cd10fa05e25f52bada503129c94728a0b9a2e888397cc6e544e280
+SHA512: 80e71a24a58af95ec1530c8a6b35a926d2733d164ee698d0da02699083660d3862841fe43d96360e239e1b4b948be56de435489136ae1625dbf79fded993fbe4
+Description: Custom initramfs-tools hooks and scripts for citronics boards
+ This package installs custom hooks, modules, and scripts into initramfs-tools.
+
+Package: citronics-initramfs
+Architecture: all
 Version: 1.1.2.2
 Priority: optional
 Section: base
