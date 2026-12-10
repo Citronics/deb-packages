@@ -9,9 +9,13 @@
 # previous power-off UVLO).
 #
 # A Fairphone 2 with its battery absorbs these peaks: its CPUs stay
-# unlimited. The budget applies when a Battery supply reports present 0 (the
-# Limeboard; on the FP2 the battery interface is smbb-bif) and when no
-# Battery supply exists at all.
+# unlimited. The Citronics U-Boot reads the charger's battery presence bit
+# and passes it as citronics.battery=0|1 on the command line; that decides
+# when present. The kernel's Battery supply (smbb-bif) reports present 1 on
+# a phone whose battery is removed, so it decides only without that
+# argument (an older U-Boot, or citronics.battery=unknown): the budget then
+# applies when a Battery supply reports present 0, and when no Battery
+# supply exists at all.
 #
 # One budget serves both Limeboard operating modes, so a board can move
 # between them without reconfiguration. It is set for the weakest source,
@@ -36,6 +40,12 @@ CPU_BUDGET_UW=
 
 # Prints "present", "absent" or "none" (no Battery supply).
 battery_state() {
+	for a in $(cat "${CITRONICS_CMDLINE:-/proc/cmdline}" 2>/dev/null); do
+		case "$a" in
+		citronics.battery=1) echo present; return ;;
+		citronics.battery=0) echo absent; return ;;
+		esac
+	done
 	_state=none
 	for s in /sys/class/power_supply/*; do
 		[ "$(cat "$s/type" 2>/dev/null)" = Battery ] || continue
