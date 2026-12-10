@@ -1,12 +1,13 @@
 [Unit]
-Description=CPU power budget of the Limeboard (no battery)
+Description=CPU power budget when no battery is fitted
 Documentation=file:///usr/libexec/citronics-power-budget
 DefaultDependencies=no
 After=systemd-modules-load.service
 Before=sysinit.target
 
-# Not RemainAfterExit: the udev rule starts it again when the power zone
-# appears after sysinit. Applying the budget twice is harmless.
+# Not RemainAfterExit: the udev rules start it again when the power zone or
+# a battery supply appears after sysinit. Applying the budget twice is
+# harmless.
 [Service]
 Type=oneshot
 ExecStart=/usr/libexec/citronics-power-budget
