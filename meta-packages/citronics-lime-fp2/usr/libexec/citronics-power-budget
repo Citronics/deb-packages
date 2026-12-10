@@ -1,5 +1,5 @@
 #!/bin/sh
-# Keep the CPUs within what the Limeboard's weakest power source can carry.
+# Keep the CPUs within what the supply can carry when no battery is fitted.
 #
 # The Limeboard has no battery: the CiSoM runs from the board's supply alone,
 # and nothing absorbs a current peak. A radio powering up (the modem when
@@ -8,15 +8,21 @@
 # voltage collapses and the PMIC cuts the power (power-on reason SMPL,
 # previous power-off UVLO).
 #
-# One budget serves both operating modes, so a board can move between them
-# without reconfiguration. It is set for the weakest source, Debug mode
-# (powered by the host computer's USB port); Default mode, on USB-C PD or
-# PoE, has more headroom.
+# A Fairphone 2 with its battery absorbs these peaks: its CPUs stay
+# unlimited. The budget applies when a Battery supply reports present 0 (the
+# Limeboard; on the FP2 the battery interface is smbb-bif) and when no
+# Battery supply exists at all.
+#
+# One budget serves both Limeboard operating modes, so a board can move
+# between them without reconfiguration. It is set for the weakest source,
+# Debug mode (powered by the host computer's USB port); Default mode, on
+# USB-C PD or PoE, has more headroom.
 #
 # The limit is a power budget for the CPUs as a whole, set on the "package"
 # node of the powercap DTPM zone; the kernel picks the CPU frequencies that
 # fit it, rounding down to a step of the CPU energy model. Override it in
-# /etc/default/citronics-power-budget:
+# /etc/default/citronics-power-budget, which applies with or without a
+# battery:
 #   CPU_BUDGET_UW=<microwatts>   0 leaves the CPUs unlimited
 #
 # 3.31 W holds the four CPUs at 1574 MHz. In Debug mode, load plus a Wi-Fi
@@ -24,8 +30,20 @@
 # default stays one step below what survived.
 set -u
 
-CPU_BUDGET_UW=3310000
+DEFAULT_BUDGET_UW=3310000
+CPU_BUDGET_UW=
 [ -r /etc/default/citronics-power-budget ] && . /etc/default/citronics-power-budget
+
+# Prints "present", "absent" or "none" (no Battery supply).
+battery_state() {
+	_state=none
+	for s in /sys/class/power_supply/*; do
+		[ "$(cat "$s/type" 2>/dev/null)" = Battery ] || continue
+		[ "$(cat "$s/present" 2>/dev/null)" = 1 ] && { echo present; return; }
+		_state=absent
+	done
+	echo "$_state"
+}
 
 package_zone() {
 	for z in /sys/class/powercap/dtpm:*; do
@@ -39,10 +57,25 @@ if ! zone=$(package_zone); then
 	exit 0
 fi
 
-if [ "$CPU_BUDGET_UW" -eq 0 ]; then
-	cat "$zone/constraint_0_max_power_uw" > "$zone/constraint_0_power_limit_uw"
-	echo "CPU power not limited."
+battery=$(battery_state)
+if [ -n "$CPU_BUDGET_UW" ]; then
+	budget=$CPU_BUDGET_UW
+	why="CPU_BUDGET_UW set in /etc/default/citronics-power-budget (battery: $battery)"
+elif [ "$battery" = present ]; then
+	budget=0
+	why="battery present"
+elif [ "$battery" = absent ]; then
+	budget=$DEFAULT_BUDGET_UW
+	why="no battery"
 else
-	echo "$CPU_BUDGET_UW" > "$zone/constraint_0_power_limit_uw"
-	echo "CPU power limited to $CPU_BUDGET_UW uW."
+	budget=$DEFAULT_BUDGET_UW
+	why="no battery supply found"
+fi
+
+if [ "$budget" -eq 0 ]; then
+	cat "$zone/constraint_0_max_power_uw" > "$zone/constraint_0_power_limit_uw"
+	echo "CPU power not limited: $why."
+else
+	echo "$budget" > "$zone/constraint_0_power_limit_uw"
+	echo "CPU power limited to $budget uW: $why."
 fi
