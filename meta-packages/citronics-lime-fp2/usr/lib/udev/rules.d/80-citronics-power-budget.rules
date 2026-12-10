@@ -1,5 +1,7 @@
 # Apply the CPU power budget as soon as the CPU package power zone exists,
 # for kernels where it appears only after sysinit (cpufreq built as a module),
-# and again when a battery supply appears, which decides the budget.
+# and again when a battery supply appears or changes, which decides the
+# budget: a battery may report present only after its supply is added.
 ACTION=="add", SUBSYSTEM=="powercap", ATTR{name}=="package", TAG+="systemd", ENV{SYSTEMD_WANTS}+="citronics-power-budget.service"
 ACTION=="add", SUBSYSTEM=="power_supply", ATTR{type}=="Battery", TAG+="systemd", ENV{SYSTEMD_WANTS}+="citronics-power-budget.service"
+ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Battery", RUN+="/usr/bin/systemctl --no-block start citronics-power-budget.service"
